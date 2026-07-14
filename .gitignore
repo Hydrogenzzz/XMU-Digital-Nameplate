@@ -1,0 +1,26 @@
+# ESP-IDF build
+build/
+sdkconfig
+sdkconfig.old
+*.pyc
+__pycache__/
+
+# Managed components (will be re-downloaded)
+managed_components/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies (downloaded by idf.py)
+dependencies.lock
+
+# Flash args
+flash_args
+flasher_args.json

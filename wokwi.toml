@@ -1,0 +1,6 @@
+[wokwi]
+version = 1
+description = "ESP32-S3 LED Blink"
+
+[[firmware]]
+path = "build/blink.bin"

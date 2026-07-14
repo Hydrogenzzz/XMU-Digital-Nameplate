@@ -1,0 +1,3 @@
+dependencies:
+  arduino-esp32:
+    version: "^3.0"
