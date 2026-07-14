@@ -1,69 +1,157 @@
-| Supported Targets | ESP32 | ESP32-C2 | ESP32-C3 | ESP32-C5 | ESP32-C6 | ESP32-C61 | ESP32-H2 | ESP32-H21 | ESP32-P4 | ESP32-S2 | ESP32-S3 |
-| ----------------- | ----- | -------- | -------- | -------- | -------- | --------- | -------- | --------- | -------- | -------- | -------- |
+# 厦大电子名牌
 
-# Blink Example
+ESP32-S3 驱动的 **4.2 寸三色墨水屏桌面摆件**，集日历、天气、课程表、倒数日、AI 语音助手于一体。
 
-(See the README.md file in the upper level 'examples' directory for more information about examples.)
+基于 [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) 和 [J-Calendar](https://github.com/Hydrogenzzz/J-Calendar) 构建。
 
-This example demonstrates how to blink a LED by using the GPIO driver or using the [led_strip](https://components.espressif.com/component/espressif/led_strip) library if the LED is addressable e.g. [WS2812](https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf). The `led_strip` library is installed via [component manager](main/idf_component.yml).
+---
 
-## How to Use Example
+## 功能
 
-Before project configuration and build, be sure to set the correct chip target using `idf.py set-target <chip_name>`.
+### 墨水屏显示（三页切换）
+| 页 | 内容 |
+|----|------|
+| 日历 | 月历视图、农历、节气、节假日、和风天气、倒数日、电量 |
+| 名牌 | 姓名 + 学校大字位图 |
+| 课程表 | 每日课程 + 上课地点 + 备忘 |
 
-### Hardware Required
+### 小智 AI 语音助手
+- 按住说话（PTT），松手发送
+- MQTT 连接小智服务器，支持对话 / 知识问答 / 设备控制
+- 音量可调
 
-* A development board with normal LED or addressable LED on-board (e.g., ESP32-S3-DevKitC, ESP32-C6-DevKitC etc.)
-* A USB cable for Power supply and programming
+### 配网 & 配置
+- 首次开机自动开 WiFi 热点，手机配网
+- 网页端配置 WiFi、天气 Key、倒数日、课程表等
 
-See [Development Boards](https://www.espressif.com/en/products/devkits) for more information about it.
+---
 
-### Configure the Project
+## 硬件
 
-Open the project configuration menu (`idf.py menuconfig`).
+| 组件 | 型号 |
+|------|------|
+| 主控 | ESP32-S3 (MCN16R8, 16MB Flash + 8MB PSRAM) |
+| 屏幕 | GDEY042Z98 4.2" 三色墨水屏 (400×300, SSD1683) |
+| 麦克风 | MEMS I2S |
+| 功放 | NS4168 D 类 |
+| 电池 | 锂电池 (ADC 检测电量) |
 
-In the `Example Configuration` menu:
+### 引脚分配
 
-* Select the LED type in the `Blink LED type` option.
-  * Use `GPIO` for regular LED
-  * Use `LED strip` for addressable LED
-* If the LED type is `LED strip`, select the backend peripheral
-  * `RMT` is only available for ESP targets with RMT peripheral supported
-  * `SPI` is available for all ESP targets
-* Set the GPIO number used for the signal in the `Blink GPIO number` option.
-* Set the blinking period in the `Blink period in ms` option.
+| 功能 | GPIO |
+|------|------|
+| SPI SCK | 17 |
+| SPI MOSI | 18 |
+| SPI CS | 9 |
+| SPI DC | 3 |
+| SPI RST | 8 |
+| SPI BUSY | 10 |
+| I2S IN (MIC) | 4 |
+| I2S WS | 5 |
+| I2S BCK | 6 |
+| I2S OUT (Speaker) | 15 |
+| KEY_M (BOOT) | 0 |
+| PTT 按键 | 47 |
+| BUT+ (翻页/音量) | 40 |
+| BUT- (翻页/音量) | 39 |
+| 灰度传感器 D0 | 42 |
+| 电池 ADC | 1 |
 
-### Build and Flash
+---
 
-Run `idf.py -p PORT flash monitor` to build, flash and monitor the project.
+## 编译 & 烧录
 
-(To exit the serial monitor, type ``Ctrl-]``.)
+**环境**：ESP-IDF v5.5.4 + Arduino (作为组件)
 
-See the [Getting Started Guide](https://docs.espressif.com/projects/esp-idf/en/latest/get-started/index.html) for full steps to configure and use ESP-IDF to build projects.
+```powershell
+# 1. 导入环境
+C:\Espressif\Initialize-Idf.ps1
 
-## Example Output
+# 2. 编译
+cd XMU-Digital-Nameplate
+idf.py set-target esp32s3
+idf.py build
 
-As you run the example, you will see the LED blinking, according to the previously defined period. For the addressable LED, you can also change the LED color by setting the `led_strip_set_pixel(led_strip, 0, 16, 16, 16);` (LED Strip, Pixel Number, Red, Green, Blue) with values from 0 to 255 in the [source file](main/blink_example_main.c).
-
-```text
-I (315) example: Example configured to blink addressable LED!
-I (325) example: Turning the LED OFF!
-I (1325) example: Turning the LED ON!
-I (2325) example: Turning the LED OFF!
-I (3325) example: Turning the LED ON!
-I (4325) example: Turning the LED OFF!
-I (5325) example: Turning the LED ON!
-I (6325) example: Turning the LED OFF!
-I (7325) example: Turning the LED ON!
-I (8325) example: Turning the LED OFF!
+# 3. 烧录 + 串口监视
+idf.py flash monitor
 ```
 
-Note: The color order could be different according to the LED model.
+首次编译需下载依赖组件（约 5-10 分钟），后续增量编译很快。
 
-The pixel number indicates the pixel position in the LED strip. For a single LED, use 0.
+---
 
-## Troubleshooting
+## 使用
 
-* If the LED isn't blinking, check the GPIO or the LED type selection in the `Example Configuration` menu.
+### 首次配网
+1. 烧录后开机，自动开启热点 `ESP32_xxxxxx`
+2. 手机连热点，浏览器访问 `192.168.4.1`
+3. 填写 WiFi、和风天气 Key、位置 ID、倒数日、课程表
+4. 保存后设备自动重启连 WiFi
 
-For any technical queries, please open an [issue](https://github.com/espressif/esp-idf/issues) on GitHub. We will get back to you soon.
+### 按键
+
+| 按键 | 单击 | 双击 | 长按 |
+|------|------|------|------|
+| KEY_M | 小智对话切换 | 开配网热点 | 按住说话 |
+| BUT+ | 下一页 | 音量 +10 | — |
+| BUT- | 上一页 | 音量 -10 | — |
+| PTT | — | — | 按住说话 |
+
+### 灰度传感器
+遮挡自动刷新墨水屏。
+
+---
+
+## 配置参数
+
+| 参数 | 说明 | 示例 |
+|------|------|------|
+| 和风天气 Key | [dev.qweather.com](https://dev.qweather.com) 免费申请 | `abc123...` |
+| 位置 ID | 和风天气城市 ID | 厦门 `350200` |
+| CD_DAY_LABLE | 倒数日标签 | `距离考研` |
+| CD_DAY_DATE | 倒数日日期 | `20251220` |
+| TAG_DAYS | 日历标记日 | `15,22` |
+| SI_WEEK_1ST | 每周首日 (0=日) | `0` |
+| STUDY_SCHEDULE | 每日课程 | `周一:高数/英语/空/空/空` |
+| COURSE_LOCATIONS | 上课地点 | `周一:南强二/联兴楼` |
+| DAILY_NOTE | 每日备忘 | `交作业` |
+
+---
+
+## 项目结构
+
+```
+├── main/                    # 主程序
+│   ├── main.cpp             # 入口, WiFi 连接, 按键, 灰度传感器
+│   ├── screen_ink.cpp/h     # 墨水屏驱动 & 绘制
+│   ├── application.cc/h     # 小智 AI 状态机
+│   ├── boards/              # 板级定义
+│   │   └── bread-compact-wifi/
+│   │       └── compact_wifi_board.cc  # 按键逻辑 & 硬件初始化
+│   ├── audio/               # 音频编解码 (NoAudiocodec)
+│   ├── protocols/           # 通信协议 (MQTT)
+│   ├── config.h             # 默认配置
+│   └── wiring.h             # 引脚定义
+├── components/              # 本地组件
+│   ├── GxEPD2/              # 墨水屏驱动
+│   ├── U8g2_for_Adafruit_GFX/
+│   └── WiFiManager/         # WiFi 配网
+├── TEST/                    # 独立墨水屏测试程序
+└── partitions/v2/           # 分区表
+```
+
+---
+
+## 致谢
+
+- [小智 AI](https://github.com/78/xiaozhi-esp32) — AI 语音框架
+- [GxEPD2](https://github.com/ZinggJM/GxEPD2) — 墨水屏驱动
+- [u8g2](https://github.com/olikraus/u8g2) — 字体渲染
+- [WiFiManager](https://github.com/tzapu/WiFiManager) — 配网组件
+- [和风天气](https://dev.qweather.com) — 天气 API
+
+---
+
+## License
+
+MIT
