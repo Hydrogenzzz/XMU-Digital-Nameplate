@@ -3,7 +3,8 @@
 ESP32-S3 驱动的 **4.2 寸三色墨水屏桌面摆件**，集日历、天气、课程表、倒数日、AI 语音助手于一体。
 
 基于 [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) 和 [J-Calendar](https://github.com/Hydrogenzzz/J-Calendar) 构建。
-
+本项目的演示视频已上传至BILIBILI
+https://www.bilibili.com/video/BV1EyNB6sEnL/?vd_source=ac8a50297e62ba575a4730f33b5f5fe1
 **请注意，当前代码直接烧录后不能够实际完成任务，请在仔细了解与修改后自行完成任务**
 ---
 
@@ -128,7 +129,6 @@ ESP32-S3 驱动的 **4.2 寸三色墨水屏桌面摆件**，集日历、天气�
 │   ├── GxEPD2/              # 墨水屏驱动
 │   ├── U8g2_for_Adafruit_GFX/
 │   └── WiFiManager/         # WiFi 配网
-├── TEST/                    # 独立墨水屏测试程序
 └── partitions/v2/           # 分区表
 ```
 
