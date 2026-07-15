@@ -4,6 +4,7 @@ ESP32-S3 驱动的 **4.2 寸三色墨水屏桌面摆件**，集日历、天气�
 
 基于 [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) 和 [J-Calendar](https://github.com/Hydrogenzzz/J-Calendar) 构建。
 
+**请注意，当前代码直接烧录后不能够实际完成任务，请在仔细了解与修改内容后完成任务提交**
 ---
 
 ## 功能
@@ -14,10 +15,9 @@ ESP32-S3 驱动的 **4.2 寸三色墨水屏桌面摆件**，集日历、天气�
 | 日历 | 月历视图、农历、节气、节假日、和风天气、倒数日、电量 |
 | 名牌 | 姓名 + 学校大字位图 |
 | 课程表 | 每日课程 + 上课地点 + 备忘 |
-
+（注：墨水屏的刷新已经绑定至灰度传感器，如有需要请自行解绑并安排按键位置）
 ### 小智 AI 语音助手
-- 按住说话（PTT），松手发送
-- MQTT 连接小智服务器，支持对话 / 知识问答 / 设备控制
+- MQTT 连接小智服务器，支持对话 / 知识问答 / 设备控制+
 - 音量可调
 
 ### 配网 & 配置
@@ -63,32 +63,20 @@ ESP32-S3 驱动的 **4.2 寸三色墨水屏桌面摆件**，集日历、天气�
 
 **环境**：ESP-IDF v5.5.4 + Arduino (作为组件)
 
-```powershell
-# 1. 导入环境
-C:\Espressif\Initialize-Idf.ps1
-
-# 2. 编译
-cd XMU-Digital-Nameplate
-idf.py set-target esp32s3
-idf.py build
-
-# 3. 烧录 + 串口监视
-idf.py flash monitor
-```
-
 首次编译需下载依赖组件（约 5-10 分钟），后续增量编译很快。
 
+**需要注意的是，本项目未对小智例程删减完全，代码编译后内存较大，需要配置IDF CLI环境后执行idf.py menuconfig后开启ESP32S3N16R8的PSRAM，否则烧录可能失败。如有疑问请向AI寻求帮助**
 ---
 
 ## 使用
 
 ### 首次配网
-1. 烧录后开机，自动开启热点 `ESP32_xxxxxx`
+1. 烧录后开机，自动开启热点 `JClender`
 2. 手机连热点，浏览器访问 `192.168.4.1`
 3. 填写 WiFi、和风天气 Key、位置 ID、倒数日、课程表
 4. 保存后设备自动重启连 WiFi
 
-### 按键
+### 按键逻辑
 
 | 按键 | 单击 | 双击 | 长按 |
 |------|------|------|------|
@@ -116,6 +104,7 @@ idf.py flash monitor
 | COURSE_LOCATIONS | 上课地点 | `周一:南强二/联兴楼` |
 | DAILY_NOTE | 每日备忘 | `交作业` |
 
+详细配置方法请参考config.h文件，有详细的配置要求，同时，修改config.h可以在不使用WIFI的情况下修改页面内容并实现配置，config.h可以实现对WIFI配置的覆盖。
 ---
 
 ## 项目结构
@@ -139,16 +128,6 @@ idf.py flash monitor
 ├── TEST/                    # 独立墨水屏测试程序
 └── partitions/v2/           # 分区表
 ```
-
----
-
-## 致谢
-
-- [小智 AI](https://github.com/78/xiaozhi-esp32) — AI 语音框架
-- [GxEPD2](https://github.com/ZinggJM/GxEPD2) — 墨水屏驱动
-- [u8g2](https://github.com/olikraus/u8g2) — 字体渲染
-- [WiFiManager](https://github.com/tzapu/WiFiManager) — 配网组件
-- [和风天气](https://dev.qweather.com) — 天气 API
 
 ---
 
