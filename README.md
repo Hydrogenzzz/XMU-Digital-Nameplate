@@ -99,7 +99,7 @@ https://www.bilibili.com/video/BV1EyNB6sEnL/?vd_source=ac8a50297e62ba575a4730f33
 | 参数 | 说明 | 示例 |
 |------|------|------|
 | 和风天气 Key | [dev.qweather.com](https://dev.qweather.com) 免费申请 | `abc123...` |
-| 位置 ID | 和风天气城市 ID | 厦门 `350200` |
+| 位置 ID | 和风天气城市 ID | 厦门 `101230206` |
 | CD_DAY_LABLE | 倒数日标签 | `距离考研` |
 | CD_DAY_DATE | 倒数日日期 | `20251220` |
 | TAG_DAYS | 日历标记日 | `15,22` |
